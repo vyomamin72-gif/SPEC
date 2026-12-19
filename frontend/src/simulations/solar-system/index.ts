@@ -105,7 +105,7 @@ function createInstance(values: ParameterValues): SimulationInstance {
       const extent = (view === 'inner' ? 1.8 : 32) * AU
       const vp = fitViewport({ xMin: -extent, xMax: extent, yMin: -extent, yMax: extent }, width, height)
       drawGrid(ctx, auViewport(vp), palette, 'AU')
-      drawDisc(ctx, vp.toX(model.position(0)[0]), vp.toY(model.position(0)[1]), 7, palette.energy)
+      drawDisc(ctx, vp.toX(model.position(0)[0]), vp.toY(model.position(0)[1]), 7, palette.force)
       for (let i = 1; i < model.n; i++) {
         const name = model.bodies[i].name
         const highlight = name === selected

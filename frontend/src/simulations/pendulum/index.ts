@@ -32,7 +32,9 @@ function createInstance(values: ParameterValues): SimulationInstance {
   const theoryPeriod =
     p.model === 'linear' ? dampedLinearPeriod(p.length, p.gravity, gamma) : damped ? Number.NaN : exactPeriod(p.length, p.gravity, amplitude)
   const maxSpeed = Math.sqrt(2 * p.gravity * p.length * (1 - Math.cos(amplitude))) || 1
-  const bounds = { xMin: -1.2 * p.length, xMax: 1.2 * p.length, yMin: -1.2 * p.length, yMax: 1.2 * p.length }
+  // Swings below 90° never rise above the pivot: don't reserve screen space for that.
+  const reach = 1.15 * p.length
+  const bounds = { xMin: -reach, xMax: reach, yMin: -reach, yMax: p.amplitudeDeg < 90 ? 0.2 * p.length : reach }
 
   return {
     get time() {

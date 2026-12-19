@@ -16,7 +16,7 @@ export interface LiveChartProps {
   timeUnit?: string
 }
 
-const AXIS_FONT = '11px "IBM Plex Sans", system-ui, sans-serif'
+const AXIS_FONT = '11px "JetBrains Mono", ui-monospace, monospace'
 const formatValue = (_u: uPlot, v: number | null) => (v == null ? '—' : formatScalar(v, { sigFigs: 4 }))
 
 /**
@@ -33,10 +33,11 @@ export function LiveChart({ chart, channels, getData, dataVersion, timeUnit = 's
     const palette = readPalette()
     const label = (key: string) => channels.find((c) => c.key === key)?.label ?? key
     const axis = {
-      stroke: palette.muted,
+      stroke: palette.gridLabel,
       font: AXIS_FONT,
       labelFont: AXIS_FONT,
-      grid: { stroke: palette.grid, width: 1 },
+      // Oscilloscope graticule: faint dashed divisions.
+      grid: { stroke: palette.grid, width: 1, dash: [2, 3] },
       ticks: { stroke: palette.grid, width: 1 },
     }
     const options: uPlot.Options = {

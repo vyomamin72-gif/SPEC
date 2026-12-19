@@ -17,8 +17,8 @@ export const DESKTOP_QUERY = '(min-width: 1024px)'
 
 function ResizeHandle() {
   return (
-    <Separator className="group flex w-2 items-center justify-center outline-none">
-      <div className="h-10 w-0.5 rounded bg-line transition-colors group-hover:bg-accent group-focus-visible:bg-accent group-data-[separator=active]:bg-accent" />
+    <Separator className="group flex w-3 items-stretch justify-center outline-none">
+      <div className="w-px bg-line transition-colors group-hover:bg-accent group-focus-visible:bg-accent group-data-[separator=active]:bg-accent" />
     </Separator>
   )
 }
@@ -36,9 +36,9 @@ export function WorkspaceLayout({ left, center, right, bottom }: WorkspaceLayout
 
   if (!isDesktop) {
     return (
-      <div className="flex flex-col gap-2 p-2" data-testid="workspace-stacked">
-        <div className="h-[55vh] min-h-64">{center}</div>
-        <div className="sticky bottom-0 z-10">{bottom}</div>
+      <div className="flex flex-col gap-3 px-3 py-3" data-testid="workspace-stacked">
+        <div className="h-[min(55vh,80vw)] min-h-64">{center}</div>
+        <div className="sticky bottom-0 z-10 -mx-3">{bottom}</div>
         <div>{left}</div>
         <div>{right}</div>
       </div>
@@ -46,9 +46,9 @@ export function WorkspaceLayout({ left, center, right, bottom }: WorkspaceLayout
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2 p-2" data-testid="workspace-resizable">
-      <Group orientation="horizontal" className="min-h-0 flex-1">
-        <Panel id="parameters" defaultSize="22%" minSize="16%" maxSize="35%">
+    <div className="flex h-full min-h-0 flex-col" data-testid="workspace-resizable">
+      <Group orientation="horizontal" className="min-h-0 flex-1 px-3 pt-3 pb-2">
+        <Panel id="parameters" defaultSize="21%" minSize="16%" maxSize="35%">
           <div className="h-full">{left}</div>
         </Panel>
         <ResizeHandle />
@@ -56,7 +56,7 @@ export function WorkspaceLayout({ left, center, right, bottom }: WorkspaceLayout
           <div className="h-full">{center}</div>
         </Panel>
         <ResizeHandle />
-        <Panel id="measurements" defaultSize="28%" minSize="18%" maxSize="45%">
+        <Panel id="measurements" defaultSize="25%" minSize="18%" maxSize="45%">
           <div className="h-full">{right}</div>
         </Panel>
       </Group>

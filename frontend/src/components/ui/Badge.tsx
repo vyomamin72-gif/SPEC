@@ -2,19 +2,18 @@ import type { ReactNode } from 'react'
 
 export type BadgeTone = 'neutral' | 'accent' | 'ok' | 'warn'
 
-const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: 'border-line-strong text-muted',
-  accent: 'border-accent/50 text-accent',
-  ok: 'border-ok/50 text-ok',
-  warn: 'border-warn/50 text-warn',
+const DOT: Record<BadgeTone, string> = {
+  neutral: 'bg-faint',
+  accent: 'bg-q-velocity',
+  ok: 'bg-ok',
+  warn: 'bg-warn',
 }
 
+/** A small status legend with an indicator dot, like a labelled lamp on a panel. */
 export function Badge({ tone = 'neutral', title, children }: { tone?: BadgeTone; title?: string; children: ReactNode }) {
   return (
-    <span
-      title={title}
-      className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-medium leading-none tracking-wide uppercase ${TONE_CLASSES[tone]}`}
-    >
+    <span title={title} className="inline-flex items-center gap-1.5 font-display text-[13px] leading-none text-muted">
+      <span aria-hidden className={`size-1.5 rounded-full ${DOT[tone]}`} />
       {children}
     </span>
   )

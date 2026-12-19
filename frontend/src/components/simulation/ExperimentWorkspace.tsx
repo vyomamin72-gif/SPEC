@@ -44,9 +44,9 @@ export function ExperimentWorkspace({ experiment, definition }: { experiment: Ex
   const isDesktop = useMediaQuery(DESKTOP_QUERY)
 
   const simulationPanel = (
-    <Panel title="Simulation" className="h-full">
+    <Panel title={`${experiment.title}: simulation`} variant="screen" bare className="h-full">
       <div className="relative h-full min-h-64">
-        <canvas ref={canvasRef} role="img" aria-label={definition.canvasDescription} className="absolute inset-0 size-full rounded" />
+        <canvas ref={canvasRef} role="img" aria-label={definition.canvasDescription} className="absolute inset-0 size-full" />
       </div>
     </Panel>
   )
@@ -57,29 +57,31 @@ export function ExperimentWorkspace({ experiment, definition }: { experiment: Ex
     <div className="flex min-h-0 flex-1 flex-col lg:h-[calc(100dvh-3rem)] lg:flex-none">
       <WorkspaceLayout
         left={
-          <Panel title="Parameters" className="h-full">
-            <div className="mb-3 space-y-2 border-b border-line pb-3">
-              <Link to="/" className="inline-block text-xs text-accent hover:text-accent-strong">
-                ← All laboratories
+          <div className="flex h-full min-h-0 flex-col">
+            <div className="shrink-0 space-y-1.5 px-1 pb-3">
+              <Link to="/" className="inline-block text-[13px] text-muted hover:text-accent-strong">
+                ← Laboratories
               </Link>
-              <h1 className="text-lg font-semibold">{experiment.title}</h1>
+              <h1 className="font-display text-[26px] leading-none font-semibold text-ink">{experiment.title}</h1>
               <FidelityBadge experiment={experiment} />
             </div>
-            <ParameterList
-              parameters={definition.parameters}
-              values={snapshot.values}
-              onChange={(key, value) => controller.setParameter(key, value)}
-            />
-          </Panel>
+            <Panel title="Settings" className="min-h-0 flex-1">
+              <ParameterList
+                parameters={definition.parameters}
+                values={snapshot.values}
+                onChange={(key, value) => controller.setParameter(key, value)}
+              />
+            </Panel>
+          </div>
         }
         center={
           isDesktop ? (
             <Group orientation="vertical" className="h-full">
-              <ResizablePanel id="canvas-view" defaultSize="58%" minSize="25%">
+              <ResizablePanel id="canvas-view" defaultSize="60%" minSize="25%">
                 {simulationPanel}
               </ResizablePanel>
-              <Separator className="group flex h-2 items-center justify-center outline-none">
-                <div className="h-0.5 w-10 rounded bg-line transition-colors group-hover:bg-accent group-focus-visible:bg-accent" />
+              <Separator className="group flex h-3 items-center justify-center outline-none">
+                <div className="h-px w-full bg-line transition-colors group-hover:bg-accent group-focus-visible:bg-accent" />
               </Separator>
               <ResizablePanel id="graphs" minSize="20%">
                 {graphPanel}
@@ -90,14 +92,17 @@ export function ExperimentWorkspace({ experiment, definition }: { experiment: Ex
           )
         }
         right={
-          <div className="flex h-full min-h-0 flex-col gap-2">
+          <div className="flex h-full min-h-0 flex-col gap-4">
             {!isDesktop && <div className="h-[30rem]">{graphPanel}</div>}
-            <Panel title="Measurements" className="min-h-0 flex-[3]">
-              <div className="space-y-4">
+            <Panel title="Readings" className="min-h-0 flex-[3]">
+              <div className="space-y-3">
                 {snapshot.readouts.map((group) => (
                   <section key={group.title} aria-label={group.title}>
-                    <h3 className="mb-1 text-xs font-semibold text-muted">{group.title}</h3>
-                    <dl className="divide-y divide-line/50">
+                    <h3 className="mb-0.5 flex items-center gap-2 font-display text-[13px] font-medium text-faint">
+                      {group.title}
+                      <span aria-hidden className="h-px flex-1 bg-line" />
+                    </h3>
+                    <dl>
                       {group.items.map((item) => (
                         <Readout key={item.label} {...item} />
                       ))}
@@ -106,23 +111,27 @@ export function ExperimentWorkspace({ experiment, definition }: { experiment: Ex
                 ))}
               </div>
             </Panel>
-            <Panel title="Model & equations" className="min-h-0 flex-[2]">
-              <div className="space-y-3">
-                {snapshot.notices.map((notice) => (
-                  <p key={notice} role="note" className="rounded border border-warn/40 bg-warn/5 p-2 text-xs text-ink">
-                    {notice}
-                  </p>
-                ))}
-                <dl className="space-y-2">
+            <Panel title="Model" className="min-h-0 flex-[2]">
+              <div className="space-y-4">
+                {snapshot.notices.length > 0 && (
+                  <ul className="space-y-2">
+                    {snapshot.notices.map((notice) => (
+                      <li key={notice} role="note" className="border-l-2 border-accent/70 pl-2.5 text-[13px] leading-snug text-ink">
+                        {notice}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <dl className="space-y-2.5">
                   {definition.equations.map((eq) => (
                     <div key={eq.label}>
-                      <dt className="text-xs text-muted">{eq.label}</dt>
-                      <dd className="numeric text-ink">{eq.expression}</dd>
+                      <dt className="font-display text-[13px] text-faint">{eq.label}</dt>
+                      <dd className="math text-ink">{eq.expression}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="text-xs text-faint">{experiment.modelNotes}</p>
-                <p className="text-xs text-faint">Shortcuts: Space play/pause · R reset · → step</p>
+                <p className="text-[13px] leading-snug text-muted">{experiment.modelNotes}</p>
+                <p className="numeric text-[12px] text-faint">Space play/pause · R reset · → step</p>
               </div>
             </Panel>
           </div>

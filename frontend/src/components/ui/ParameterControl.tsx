@@ -66,9 +66,9 @@ export function ParameterControl({
   }
 
   return (
-    <div className="space-y-1.5 py-1.5">
+    <div className="py-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={`${id}-number`} className="text-ink">
+        <label htmlFor={`${id}-number`} className="text-[14px] text-ink">
           {label}
         </label>
         <div className="flex items-center gap-1.5">
@@ -82,9 +82,9 @@ export function ParameterControl({
             onChange={(event) => setDraft(event.target.value)}
             onBlur={commitDraft}
             onKeyDown={handleKeyDown}
-            className="numeric h-7 w-24 rounded border border-line-strong bg-base px-2 text-right text-ink focus:border-accent focus:outline-none disabled:opacity-40"
+            className="numeric h-7 w-[5.5rem] rounded-[3px] border border-line bg-screen px-2 text-right text-[13px] text-accent-strong focus:border-accent focus:outline-none disabled:opacity-40"
           />
-          <span className="w-10 text-xs text-muted">{unit}</span>
+          <span className="w-11 text-[12px] text-faint">{unit}</span>
         </div>
       </div>
       <input
@@ -96,10 +96,10 @@ export function ParameterControl({
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="w-full accent-accent disabled:opacity-40"
+        className="fader w-full disabled:opacity-40"
       />
       {description && (
-        <p id={`${id}-desc`} className="text-xs text-faint">
+        <p id={`${id}-desc`} className="text-[12px] leading-snug text-faint">
           {description}
         </p>
       )}

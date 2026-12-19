@@ -1,63 +1,69 @@
-import { ExperimentCard } from '@/components/ExperimentCard'
+import { Fragment } from 'react'
+import { ExperimentRow } from '@/components/ExperimentCard'
 import { EXPERIMENTS } from '@/catalog/experiments'
 import { FIDELITY_LABELS, MODULES } from '@/catalog/modules'
 import type { ModelFidelity } from '@/catalog/types'
 
 const FIDELITY_ORDER: ModelFidelity[] = ['numerical', 'analytic', 'simplified']
+const FIDELITY_DOT: Record<ModelFidelity, string> = { numerical: 'bg-q-velocity', analytic: 'bg-q-position', simplified: 'bg-warn' }
 
 export function DashboardPage() {
   const availableCount = EXPERIMENTS.filter((e) => e.availability.status === 'available').length
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-8 sm:px-6">
-      <section className="space-y-3">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Physics Laboratory</h1>
-        <p className="max-w-3xl text-base text-muted">
-          Experiment with physical systems whose behaviour is computed by numerically integrating their equations of
-          motion. Change the parameters, observe the outcome, and compare the simulation against theory.
-        </p>
-        <p className="text-sm text-muted" data-testid="availability-summary">
-          <span className="numeric text-ink">{availableCount}</span> of{' '}
-          <span className="numeric text-ink">{EXPERIMENTS.length}</span> experiments available.
-        </p>
-        {availableCount === 0 && (
-          <div role="note" className="max-w-3xl rounded-lg border border-warn/40 bg-warn/5 p-4 text-sm text-ink">
-            <strong className="font-semibold">In development.</strong> No simulation is runnable yet: the physics
-            engine is being built first, then the projectile, pendulum and Newton’s-laws laboratories. The catalogue
-            below lists every planned laboratory and the model it will use.
-          </div>
-        )}
-      </section>
-
-      <section aria-labelledby="fidelity-heading" className="space-y-3">
-        <h2 id="fidelity-heading" className="text-sm font-semibold tracking-wider text-muted uppercase">
-          How to read the model labels
-        </h2>
-        <dl className="grid gap-3 sm:grid-cols-3">
+    <div className="mx-auto w-full max-w-6xl px-4 pt-10 pb-16 sm:px-6">
+      <section className="grid gap-6 border-b border-line-strong pb-8 lg:grid-cols-[1fr_22rem] lg:items-end">
+        <div className="space-y-3">
+          <h1 className="font-display text-[44px] leading-none font-semibold text-ink sm:text-[56px]">Physics Laboratory</h1>
+          <p className="max-w-[60ch] text-[17px] leading-relaxed text-muted">
+            Each laboratory integrates the equations of motion step by step and shows its measurements beside the
+            theoretical prediction, so you can see where theory holds and where the model stops being exact.
+          </p>
+        </div>
+        {/* One grid for all rows, so the descriptions line up in a single column. */}
+        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-[13px]">
           {FIDELITY_ORDER.map((key) => (
-            <div key={key} className="rounded-lg border border-line bg-base p-3">
-              <dt className="font-medium text-ink">{FIDELITY_LABELS[key].label}</dt>
-              <dd className="mt-1 text-muted">{FIDELITY_LABELS[key].description}</dd>
-            </div>
+            <Fragment key={key}>
+              <dt className="flex items-center gap-1.5 self-start font-display text-[14px] whitespace-nowrap text-ink">
+                <span aria-hidden className={`size-1.5 rounded-full ${FIDELITY_DOT[key]}`} />
+                {FIDELITY_LABELS[key].label}
+              </dt>
+              <dd className="leading-snug text-faint">{FIDELITY_LABELS[key].description}</dd>
+            </Fragment>
           ))}
         </dl>
       </section>
 
-      {MODULES.map((module) => (
-        <section key={module.id} aria-labelledby={`module-${module.id}`} className="space-y-4">
-          <div>
-            <h2 id={`module-${module.id}`} className="text-lg font-semibold">
-              {module.title}
-            </h2>
-            <p className="text-muted">{module.description}</p>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {EXPERIMENTS.filter((e) => e.module === module.id).map((experiment) => (
-              <ExperimentCard key={experiment.id} experiment={experiment} />
-            ))}
-          </div>
-        </section>
-      ))}
+      <p className="numeric mt-4 text-[13px] text-faint" data-testid="availability-summary">
+        {availableCount} of {EXPERIMENTS.length} experiments available.
+      </p>
+      {availableCount === 0 && (
+        <p role="note" className="mt-3 border-l-2 border-accent pl-3 text-ink">
+          No simulation is runnable yet. The index below lists every planned laboratory and the model it will use.
+        </p>
+      )}
+
+      {MODULES.map((module) => {
+        const experiments = EXPERIMENTS.filter((e) => e.module === module.id)
+        const ready = experiments.filter((e) => e.availability.status === 'available').length
+        return (
+          <section key={module.id} aria-labelledby={`module-${module.id}`} className="mt-12">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line-strong pb-2">
+              <h2 id={`module-${module.id}`} className="font-display text-[26px] font-semibold text-ink">
+                {module.title}
+              </h2>
+              <p className="text-[14px] text-faint">
+                {module.description} <span className="numeric text-muted">{ready}/{experiments.length}</span>
+              </p>
+            </div>
+            <ul>
+              {experiments.map((experiment) => (
+                <ExperimentRow key={experiment.id} experiment={experiment} />
+              ))}
+            </ul>
+          </section>
+        )
+      })}
     </div>
   )
 }

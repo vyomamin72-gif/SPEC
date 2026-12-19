@@ -21,21 +21,28 @@ export function GraphPanel({ controller, snapshot }: { controller: SimulationCon
 
   return (
     <Panel
-      title="Graphs"
+      title="Scope"
+      variant="screen"
       className="h-full"
       actions={
-        <span className="numeric text-xs text-faint" data-testid="sample-count" title={`At most ${SAMPLE_CAPACITY} samples are kept; older ones are dropped.`}>
+        <span className="numeric text-[12px] text-faint" data-testid="sample-count" title={`At most ${SAMPLE_CAPACITY} samples are kept; older ones are dropped.`}>
           {snapshot.sampleCount} samples
         </span>
       }
     >
-      <div className="flex h-full min-h-0 flex-col gap-2">
+      <div className="flex h-full min-h-0 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-1.5">
-          <div role="group" aria-label="Chart" className="flex flex-wrap gap-1">
+          <div role="group" aria-label="Chart" className="flex flex-wrap gap-px rounded-[3px] bg-line p-px">
             {charts.map((c) => (
-              <Button key={c.id} size="sm" variant={c.id === chart?.id ? 'primary' : 'ghost'} aria-pressed={c.id === chart?.id} onClick={() => setChartId(c.id)}>
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={c.id === chart?.id}
+                onClick={() => setChartId(c.id)}
+                className={`h-7 rounded-[2px] px-2.5 font-display text-[13px] font-medium ${c.id === chart?.id ? 'bg-raised text-accent-strong' : 'bg-screen text-muted hover:text-ink'}`}
+              >
                 {c.title}
-              </Button>
+              </button>
             ))}
           </div>
           <div className="ml-auto flex gap-1">
@@ -57,11 +64,13 @@ export function GraphPanel({ controller, snapshot }: { controller: SimulationCon
         <div className="min-h-0 flex-1 overflow-hidden">
           {snapshot.isStatic && snapshot.sampleCount <= 1 ? (
             <p className="flex h-full items-center justify-center text-center text-sm text-faint">
-              Nothing changes over time in this configuration, so there is nothing to plot. Use the measurements panel.
+              Nothing changes over time in this configuration, so there is nothing to plot. Use the readings.
             </p>
-          ) : chart && <LiveChart key={chart.id} chart={chart} channels={channels} getData={controller.chartData} dataVersion={snapshot.dataVersion} timeUnit={snapshot.clock.unit} />}
+          ) : (
+            chart && <LiveChart key={chart.id} chart={chart} channels={channels} getData={controller.chartData} dataVersion={snapshot.dataVersion} timeUnit={snapshot.clock.unit} />
+          )}
         </div>
-        <p className="text-xs text-faint">Solid: simulation. Dashed: analytic theory (blank where it does not apply).</p>
+        <p className="text-[12px] text-faint">Solid traces: simulation. Dashed: analytic theory, blank where none applies.</p>
       </div>
     </Panel>
   )

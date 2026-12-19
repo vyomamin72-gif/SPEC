@@ -41,26 +41,27 @@ export function TransportBar({
   isStatic = false,
 }: TransportBarProps) {
   return (
-    <div
-      role="toolbar"
-      aria-label="Simulation controls"
-      className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2"
-    >
-      <Button variant="primary" onClick={onPlayPause} aria-pressed={isRunning} className="w-20" disabled={isStatic}>
+    <div role="toolbar" aria-label="Simulation controls" className="flex flex-wrap items-center gap-x-2 gap-y-2 border-t border-line bg-base px-3 py-2">
+      <Button variant="primary" onClick={onPlayPause} aria-pressed={isRunning} className="w-[5.5rem]" disabled={isStatic}>
+        <span aria-hidden className="text-[11px]">{isRunning ? '❚❚' : isFinished ? '↻' : '▶'}</span>
         {isRunning ? 'Pause' : isFinished ? 'Replay' : 'Play'}
       </Button>
       <Button onClick={onStep} disabled={isRunning || isFinished || isStatic} title="Advance one timestep (available while paused)">
+        <span aria-hidden className="text-[11px]">▶❘</span>
         Step
       </Button>
-      <Button onClick={onReset}>Reset</Button>
+      <Button onClick={onReset}>
+        <span aria-hidden className="text-[12px]">⟲</span>
+        Reset
+      </Button>
 
-      <label className="ml-2 flex items-center gap-2 text-muted">
+      <label className="ml-1 flex items-center gap-2 font-display text-[14px] text-muted">
         Speed
         <select
           aria-label="Simulation speed"
           value={speed}
           onChange={(event) => onSpeedChange(Number(event.target.value))}
-          className="numeric h-8 rounded border border-line-strong bg-base px-2 text-ink"
+          className="numeric h-8 rounded-[3px] border border-line-strong bg-raised px-2 text-[13px] text-ink"
         >
           {speedOptions.map((option) => (
             <option key={option} value={option}>
@@ -69,24 +70,25 @@ export function TransportBar({
           ))}
         </select>
       </label>
-      {rateNote && <span className="text-xs text-faint">{rateNote}</span>}
+      {rateNote && <span className="numeric text-[12px] text-faint">{rateNote}</span>}
 
-      <div className="ml-auto flex items-center gap-3">
-        {isStatic && <span className="text-xs text-muted">Static: nothing changes over time in this configuration</span>}
-        {isFinished && <span className="text-xs text-ok">Run complete</span>}
+      <div className="ml-auto flex items-center gap-4">
+        {isStatic && <span className="text-[13px] text-muted">Static: nothing changes over time in this configuration</span>}
+        {isFinished && <span className="text-[13px] text-ok">Run complete</span>}
         {isFallingBehind && (
-          <span className="text-xs text-warn" role="status">
+          <span className="text-[13px] text-warn" role="status">
             Running slower than requested
           </span>
         )}
         {/* Deliberately not an <output>/live region: it changes ~10×/s while
             running and would flood screen readers with announcements. */}
-        <span className="text-muted">
-          Simulated time{' '}
-          <span data-testid="sim-time" className="numeric text-ink">
+        <span className="flex items-baseline gap-2 rounded-[3px] bg-screen px-2.5 py-1 ring-1 ring-line ring-inset">
+          <span aria-hidden className={`size-1.5 self-center rounded-full ${isRunning ? 'bg-accent shadow-[0_0_6px_var(--color-accent)]' : 'bg-line-strong'}`} />
+          <span className="font-display text-[13px] text-faint">Simulated time</span>
+          <span data-testid="sim-time" className="numeric text-[15px] text-accent-strong">
             {formatScalar(simTime, { sigFigs: 4 })}
-          </span>{' '}
-          {timeUnit}
+          </span>
+          <span className="numeric text-[12px] text-faint">{timeUnit}</span>
         </span>
       </div>
     </div>

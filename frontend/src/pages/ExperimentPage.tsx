@@ -32,12 +32,12 @@ export function ExperimentPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:px-6">
-      <Link to="/" className="inline-block text-sm text-accent hover:text-accent-strong">
+      <Link to="/" className="inline-block text-sm text-muted hover:text-accent-strong">
         ← All laboratories
       </Link>
       <header className="space-y-3">
-        <p className="text-xs font-semibold tracking-wider text-muted uppercase">{module.title}</p>
-        <h1 className="text-2xl font-semibold tracking-tight">{experiment.title}</h1>
+        <p className="font-display text-[15px] text-faint">{module.title}</p>
+        <h1 className="font-display text-[40px] leading-none font-semibold">{experiment.title}</h1>
         <div className="flex flex-wrap gap-1.5">
           <FidelityBadge experiment={experiment} />
           <AvailabilityBadge experiment={experiment} />
@@ -46,14 +46,14 @@ export function ExperimentPage() {
       </header>
 
       {experiment.availability.status === 'planned' && (
-        <div role="note" className="rounded-lg border border-line bg-surface p-4">
+        <div role="note" className="border-l-2 border-accent pl-3 text-ink">
           This simulation is not implemented yet. It is scheduled for{' '}
           <strong className="font-semibold">{experiment.availability.phase}</strong> of the development roadmap.
         </div>
       )}
 
-      <section className="space-y-2 rounded-lg border border-line bg-base p-4">
-        <h2 className="font-semibold">Model and assumptions</h2>
+      <section className="space-y-2 border-t border-line pt-4">
+        <h2 className="font-display text-[20px] font-semibold">Model and assumptions</h2>
         <p className="text-muted">{experiment.modelNotes}</p>
         <p className="text-sm text-faint">
           <span className="text-muted">{fidelity.label}:</span> {fidelity.description}

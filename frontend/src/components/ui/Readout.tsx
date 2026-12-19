@@ -11,12 +11,12 @@ export interface ReadoutProps {
   description?: string
 }
 
-/** A single labelled numeric measurement. */
+/** One line of the instrument's display: legend left, reading right. */
 export function Readout({ label, value = Number.NaN, text, unit, sigFigs = 4, description }: ReadoutProps) {
   return (
-    <div className="flex items-baseline justify-between gap-3 py-1" title={description} data-testid={`readout-${label}`}>
-      <dt className="text-muted">{label}</dt>
-      <dd className="numeric shrink-0 text-right text-ink">{text ?? formatQuantity(value, unit, { sigFigs })}</dd>
+    <div className="grid grid-cols-[1fr_auto] items-baseline gap-3 py-[3px]" title={description} data-testid={`readout-${label}`}>
+      <dt className="min-w-0 text-[14px] leading-snug text-muted">{label}</dt>
+      <dd className="numeric text-right text-[14px] text-ink">{text ?? formatQuantity(value, unit, { sigFigs })}</dd>
     </div>
   )
 }

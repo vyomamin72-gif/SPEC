@@ -13,7 +13,7 @@ export function ParameterList({
   onChange: (key: string, value: ParameterValue) => void
 }) {
   return (
-    <div className="divide-y divide-line/60">
+    <div className="divide-y divide-line/70">
       {parameters
         .filter((p) => !p.visibleWhen || p.visibleWhen(values))
         .map((p) => {
@@ -55,7 +55,7 @@ export function ParameterList({
               )
           }
         })}
-      <p className="pt-3 text-xs text-faint">Changing a parameter resets the run, except those marked as changeable while running.</p>
+      <p className="pt-3 text-[12px] leading-snug text-faint">Changing a parameter restarts the run, except those marked as changeable while running.</p>
     </div>
   )
 }

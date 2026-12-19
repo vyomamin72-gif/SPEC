@@ -1,8 +1,8 @@
-/* uPlot legend and cursor styled for the dark theme. */
+/* uPlot styled as an oscilloscope readout. */
 .live-chart .u-legend {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-muted);
+  color: var(--color-faint);
   text-align: left;
 }
 .live-chart .u-legend th {
@@ -11,6 +11,9 @@
 .live-chart .u-legend .u-value {
   color: var(--color-ink);
   font-variant-numeric: tabular-nums;
+}
+.live-chart .u-legend .u-marker {
+  border-radius: 1px;
 }
 .live-chart .u-cursor-x,
 .live-chart .u-cursor-y {

@@ -12,7 +12,7 @@ export function ChoiceControl({ label, value, options, onChange, description }: 
   const id = useId()
   return (
     <div className="space-y-1.5 py-1.5">
-      <label htmlFor={id} className="block text-ink">
+      <label htmlFor={id} className="block text-[14px] text-ink">
         {label}
       </label>
       <select
@@ -20,7 +20,7 @@ export function ChoiceControl({ label, value, options, onChange, description }: 
         value={value}
         onChange={(event) => onChange(event.target.value)}
         aria-describedby={description ? `${id}-desc` : undefined}
-        className="h-8 w-full rounded border border-line-strong bg-base px-2 text-ink focus:border-accent focus:outline-none"
+        className="h-8 w-full rounded-[3px] border border-line-strong bg-raised px-2 text-[14px] text-ink focus:border-accent focus:outline-none"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -29,7 +29,7 @@ export function ChoiceControl({ label, value, options, onChange, description }: 
         ))}
       </select>
       {description && (
-        <p id={`${id}-desc`} className="text-xs text-faint">
+        <p id={`${id}-desc`} className="text-[12px] leading-snug text-faint">
           {description}
         </p>
       )}

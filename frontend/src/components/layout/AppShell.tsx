@@ -34,7 +34,7 @@ export function AppShell() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="flex h-12 shrink-0 items-center justify-between gap-4 border-b border-line bg-base px-4">
-        <Link to="/" className="flex items-center gap-2.5 font-semibold tracking-tight text-ink hover:text-accent-strong">
+        <Link to="/" className="flex items-center gap-2.5 font-display text-[18px] font-semibold text-ink hover:text-accent-strong">
           <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-6" />
           Physics Laboratory
         </Link>

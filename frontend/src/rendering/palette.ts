@@ -16,8 +16,8 @@ export interface Palette {
 }
 
 const FALLBACK: Palette = {
-  background: '#131922', grid: '#253041', gridLabel: '#7d8a9c', ink: '#e6edf3', muted: '#9aa7b8', line: '#34425a',
-  position: '#56b4e9', velocity: '#009e73', acceleration: '#cc79a7', force: '#e69f00', energy: '#f0e442', momentum: '#d55e00', theory: '#c9d1d9',
+  background: '#060907', grid: '#1b2a20', gridLabel: '#8f8b7f', ink: '#ebe8de', muted: '#a7a396', line: '#3f453b',
+  position: '#f0e442', velocity: '#56b4e9', acceleration: '#cc79a7', force: '#e69f00', energy: '#2bbf8a', momentum: '#e5713a', theory: '#d8d4c8',
 }
 
 export function readPalette(): Palette {
@@ -25,8 +25,8 @@ export function readPalette(): Palette {
   const style = getComputedStyle(document.documentElement)
   const token = (name: string, fallback: string) => style.getPropertyValue(`--color-${name}`).trim() || fallback
   return {
-    background: token('surface', FALLBACK.background),
-    grid: token('line', FALLBACK.grid),
+    background: token('screen', FALLBACK.background),
+    grid: token('graticule', FALLBACK.grid),
     gridLabel: token('faint', FALLBACK.gridLabel),
     ink: token('ink', FALLBACK.ink),
     muted: token('muted', FALLBACK.muted),
