@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/stix-two-text/400.css';
+@import '@fontsource/stix-two-text/400-italic.css';
+
+/*
+ * Design tokens: a bench instrument, not a web dashboard.
+ * Warm near-black casing, a recessed green-black screen, amber for live
+ * controls (like an instrument's indicator LED), and data traces in
+ * oscilloscope channel order using the colour-blind-safe Okabe–Ito hues.
+ * See docs/DESIGN_SYSTEM.md. `static` emits every token as a CSS variable
+ * even if no utility uses it: canvas renderers and charts read them at runtime.
+ */
+@theme static {
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-math: 'STIX Two Text', 'Times New Roman', serif;
+
+  /* Casing, from outermost to raised controls. */
+  --color-canvas: #0b0c0a;
+  --color-base: #111310;
+  --color-surface: #151713;
+  --color-raised: #1f221d;
+  --color-line: #2a2e27;
+  --color-line-strong: #3f453b;
+
+  /* The screen: where the experiment and the scope are drawn. */
+  --color-screen: #060907;
+  --color-graticule: #1b2a20;
+
+  /* Text (warm off-white, like printed panel legends). */
+  --color-ink: #ebe8de;
+  --color-muted: #a7a396;
+  --color-faint: #8f8b7f;
+
+  /* Amber indicator: interactive and live state only, never data. */
+  --color-accent: #f2a93b;
+  --color-accent-strong: #ffc66b;
+  --color-accent-ink: #1c1203;
+
+  --color-ok: #5fcf8f;
+  --color-warn: #f2a93b;
+  --color-danger: #f0626a;
+
+  /* Data traces: oscilloscope channel order, Okabe–Ito hues (CVD-safe). */
+  --color-q-position: #f0e442; /* CH1 yellow */
+  --color-q-velocity: #56b4e9; /* CH2 sky blue */
+  --color-q-acceleration: #cc79a7; /* CH3 reddish purple */
+  --color-q-energy: #2bbf8a; /* CH4 bluish green, brightened for a dark screen */
+  --color-q-force: #e69f00;
+  --color-q-momentum: #e5713a;
+  --color-q-theory: #d8d4c8;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-canvas);
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Numeric readouts: tabular figures stop digits jittering while values change. */
+@utility numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Equations: set like a textbook, not like code. */
+@utility math {
+  font-family: var(--font-math);
+  font-size: 1.08em;
+  letter-spacing: 0.01em;
+}
+
+/* Fader-style range inputs: hairline track, square amber cap. */
+input[type='range'].fader {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+}
+input[type='range'].fader::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--color-line-strong);
+}
+input[type='range'].fader::-moz-range-track {
+  height: 2px;
+  background: var(--color-line-strong);
+}
+input[type='range'].fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.25);
+}
+input[type='range'].fader::-moz-range-thumb {
+  width: 10px;
+  height: 16px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+input[type='range'].fader:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
